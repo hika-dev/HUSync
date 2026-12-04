@@ -1,0 +1,20 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #172638;
+  background: #f4f7fa;
+}
+
+body { margin: 0; }
+a { color: #125285; }
+a:focus-visible { outline: 2px solid #155594; outline-offset: 4px; }
+.container { width: min(100% - 2rem, 60rem); margin-inline: auto; }
+main.container { padding-block: 2rem; }
+.site-header { background: #fff; border-bottom: 1px solid #dce4ed; }
+.header-content, .page-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.header-content { padding-block: 1rem; }
+.brand { font-size: 1.25rem; font-weight: 750; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+nav a.active { font-weight: 700; }
+.panel { background: #fff; border: 1px solid #dce4ed; border-radius: .75rem; padding: 1.25rem; }
+.panel h2 { margin-top: 0; }
+.action { color: #fff; background: #125285; border-radius: .5rem; padding: .6rem .9rem; text-decoration: none; }

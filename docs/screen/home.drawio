@@ -1,0 +1,160 @@
+<mxfile host="65bd71144e">
+    <diagram name="Page-1" id="0">
+        <mxGraphModel dx="2338" dy="1336" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="900" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="3" parent="1" style="arcSize=8;whiteSpace=wrap;html=1;fillColor=#f5f7fa;strokeColor=#94a3b8;fontColor=#243447;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" value="" vertex="1">
+                    <mxGeometry height="780" width="1360" x="40" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="4" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#243447;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="" vertex="1">
+                    <mxGeometry height="72" width="1360" x="40" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="5" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#285a89;fontSize=30;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="HUSync" vertex="1">
+                    <mxGeometry height="52" width="240" x="65" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="6" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e5eef8;strokeColor=none;fontColor=#243447;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="ホーム" vertex="1">
+                    <mxGeometry height="36" width="115" x="860" y="78" as="geometry"/>
+                </mxCell>
+                <mxCell id="7" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;fontColor=#243447;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="通知" vertex="1">
+                    <mxGeometry height="36" width="115" x="985" y="78" as="geometry"/>
+                </mxCell>
+                <mxCell id="8" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;fontColor=#243447;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="マイページ" vertex="1">
+                    <mxGeometry height="36" width="115" x="1110" y="78" as="geometry"/>
+                </mxCell>
+                <mxCell id="9" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;fontColor=#243447;fontSize=15;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="設定" vertex="1">
+                    <mxGeometry height="36" width="115" x="1235" y="78" as="geometry"/>
+                </mxCell>
+                <mxCell id="10" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#243447;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="質問を検索する（キーワード）" vertex="1">
+                    <mxGeometry height="48" width="970" x="75" y="155" as="geometry"/>
+                </mxCell>
+                <mxCell id="11" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#285a89;strokeColor=#285a89;fontColor=#ffffff;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="検索" vertex="1">
+                    <mxGeometry height="48" width="100" x="1055" y="155" as="geometry"/>
+                </mxCell>
+                <mxCell id="12" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#285a89;strokeColor=#285a89;fontColor=#ffffff;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="＋ 質問する" vertex="1">
+                    <mxGeometry height="48" width="195" x="1170" y="155" as="geometry"/>
+                </mxCell>
+                <mxCell id="13" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#243447;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="" vertex="1">
+                    <mxGeometry height="336" width="520" x="1500" y="165" as="geometry"/>
+                </mxCell>
+                <mxCell id="14" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="絞り込み" vertex="1">
+                    <mxGeometry height="40" width="245" x="1510" y="175" as="geometry"/>
+                </mxCell>
+                <mxCell id="15" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=15;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="カテゴリ" vertex="1">
+                    <mxGeometry height="28" width="235" x="1515" y="225" as="geometry"/>
+                </mxCell>
+                <mxCell id="16" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#243447;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="すべて ▼" vertex="1">
+                    <mxGeometry height="42" width="225" x="1520" y="255" as="geometry"/>
+                </mxCell>
+                <mxCell id="17" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=15;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="対象学科" vertex="1">
+                    <mxGeometry height="28" width="235" x="1515" y="317" as="geometry"/>
+                </mxCell>
+                <mxCell id="18" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#243447;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="すべて ▼" vertex="1">
+                    <mxGeometry height="42" width="225" x="1520" y="347" as="geometry"/>
+                </mxCell>
+                <mxCell id="19" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=15;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="対象学年" vertex="1">
+                    <mxGeometry height="28" width="235" x="1770" y="317" as="geometry"/>
+                </mxCell>
+                <mxCell id="20" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#243447;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="すべて ▼" vertex="1">
+                    <mxGeometry height="42" width="225" x="1775" y="347" as="geometry"/>
+                </mxCell>
+                <mxCell id="21" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=15;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="投稿期間" vertex="1">
+                    <mxGeometry height="77" width="235" x="1770" y="253" as="geometry"/>
+                </mxCell>
+                <mxCell id="22" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#243447;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="指定なし ▼" vertex="1">
+                    <mxGeometry height="42" width="225" x="1775" y="255" as="geometry"/>
+                </mxCell>
+                <mxCell id="23" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#285a89;strokeColor=#285a89;fontColor=#ffffff;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="適用" vertex="1">
+                    <mxGeometry height="42" width="225" x="1522.5" y="418" as="geometry"/>
+                </mxCell>
+                <mxCell id="24" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#243447;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="条件をリセット" vertex="1">
+                    <mxGeometry height="38" width="225" x="1772.5" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="27" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#243447;fontSize=16;fontStyle=0;align=right;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="新着順 ▼" vertex="1">
+                    <mxGeometry height="42" width="100" x="1264" y="247" as="geometry"/>
+                </mxCell>
+                <mxCell id="28" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=16;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="質問一覧" vertex="1">
+                    <mxGeometry height="30" width="598" x="79" y="259" as="geometry"/>
+                </mxCell>
+                <mxCell id="50" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=light-dark(#f5f7fa, #121212);strokeColor=none;fontColor=#243447;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="‹　　1　2　3　　›" vertex="1">
+                    <mxGeometry height="38" width="218" x="613" y="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="VgfDnKcVv77c9p5Dao7--51" connectable="0" parent="1" style="group" value="" vertex="1">
+                    <mxGeometry height="455" width="1286" x="79" y="296" as="geometry"/>
+                </mxCell>
+                <mxCell id="29" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#243447;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="" vertex="1">
+                    <mxGeometry height="145" width="1286" as="geometry"/>
+                </mxCell>
+                <mxCell id="30" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e5eef8;strokeColor=none;fontColor=#243447;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="授業・履修" vertex="1">
+                    <mxGeometry height="26" width="171.3807615230461" x="19.32865731462926" y="10" as="geometry"/>
+                </mxCell>
+                <mxCell id="31" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="30分前" vertex="1">
+                    <mxGeometry height="28" width="164.93787575150301" x="1101.7334669338677" y="8" as="geometry"/>
+                </mxCell>
+                <mxCell id="32" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="おすすめの選択科目はありますか？" vertex="1">
+                    <mxGeometry height="32" width="1234.4569138276554" x="19.32865731462926" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="33" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="来年度の履修登録に向けて、先輩方の意見を聞きたいです。" vertex="1">
+                    <mxGeometry height="28" width="1234.4569138276554" x="19.32865731462926" y="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="34" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="対象：情報工学科・3〜4年" vertex="1">
+                    <mxGeometry height="28" width="899.4268537074149" x="19.32865731462926" y="106" as="geometry"/>
+                </mxCell>
+                <mxCell id="35" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="回答 3件  ›" vertex="1">
+                    <mxGeometry height="28" width="203.59519038076152" x="1063.0761523046092" y="106" as="geometry"/>
+                </mxCell>
+                <mxCell id="36" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#243447;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="" vertex="1">
+                    <mxGeometry height="145" width="1286" y="155" as="geometry"/>
+                </mxCell>
+                <mxCell id="37" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e5eef8;strokeColor=none;fontColor=#243447;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="大学生活" vertex="1">
+                    <mxGeometry height="26" width="171.3807615230461" x="19.32865731462926" y="165" as="geometry"/>
+                </mxCell>
+                <mxCell id="38" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="2時間前" vertex="1">
+                    <mxGeometry height="28" width="164.93787575150301" x="1101.7334669338677" y="163" as="geometry"/>
+                </mxCell>
+                <mxCell id="39" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="大学周辺でおすすめの飲食店を教えてください" vertex="1">
+                    <mxGeometry height="32" width="1234.4569138276554" x="19.32865731462926" y="195" as="geometry"/>
+                </mxCell>
+                <mxCell id="40" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="空きコマに利用できるお店を探しています。" vertex="1">
+                    <mxGeometry height="28" width="1234.4569138276554" x="19.32865731462926" y="227" as="geometry"/>
+                </mxCell>
+                <mxCell id="41" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="対象：全学科・全学年" vertex="1">
+                    <mxGeometry height="28" width="899.4268537074149" x="19.32865731462926" y="261" as="geometry"/>
+                </mxCell>
+                <mxCell id="42" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="回答 5件  ›" vertex="1">
+                    <mxGeometry height="28" width="203.59519038076152" x="1063.0761523046092" y="261" as="geometry"/>
+                </mxCell>
+                <mxCell id="43" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#243447;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="" vertex="1">
+                    <mxGeometry height="145" width="1286" y="310" as="geometry"/>
+                </mxCell>
+                <mxCell id="44" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e5eef8;strokeColor=none;fontColor=#243447;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="就職活動" vertex="1">
+                    <mxGeometry height="26" width="171.3807615230461" x="19.32865731462926" y="320" as="geometry"/>
+                </mxCell>
+                <mxCell id="45" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=13;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="5時間前" vertex="1">
+                    <mxGeometry height="28" width="164.93787575150301" x="1101.7334669338677" y="318" as="geometry"/>
+                </mxCell>
+                <mxCell id="46" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="インターンシップにはいつ頃から参加しましたか？" vertex="1">
+                    <mxGeometry height="32" width="1234.4569138276554" x="19.32865731462926" y="350" as="geometry"/>
+                </mxCell>
+                <mxCell id="47" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="就職活動を始める時期について知りたいです。" vertex="1">
+                    <mxGeometry height="28" width="1234.4569138276554" x="19.32865731462926" y="382" as="geometry"/>
+                </mxCell>
+                <mxCell id="48" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="対象：全学科・3〜4年" vertex="1">
+                    <mxGeometry height="28" width="899.4268537074149" x="19.32865731462926" y="416" as="geometry"/>
+                </mxCell>
+                <mxCell id="49" parent="VgfDnKcVv77c9p5Dao7--51" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontColor=#243447;fontSize=14;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="回答 2件  ›" vertex="1">
+                    <mxGeometry height="28" width="203.59519038076152" x="1063.0761523046092" y="416" as="geometry"/>
+                </mxCell>
+                <mxCell id="VgfDnKcVv77c9p5Dao7--52" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#243447;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=12;spacingRight=12;" value="絞り込み" vertex="1">
+                    <mxGeometry height="42" width="130.73" x="1119" y="247" as="geometry"/>
+                </mxCell>
+                <mxCell id="VgfDnKcVv77c9p5Dao7--53" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=none;" value="✕" vertex="1">
+                    <mxGeometry height="36" width="55" x="1950" y="175" as="geometry"/>
+                </mxCell>
+                <mxCell id="VgfDnKcVv77c9p5Dao7--54" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;strokeColor=none;fillColor=#FF6666;fontColor=#FFFFFF;" value="" vertex="1">
+                    <mxGeometry height="10" width="10" x="1060" y="78" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

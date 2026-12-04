@@ -1,0 +1,3 @@
+export default function QuestionEditPage() {
+  return <h1>質問編集</h1>;
+}
