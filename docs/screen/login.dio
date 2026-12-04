@@ -1,0 +1,40 @@
+<mxfile host="65bd71144e">
+    <diagram id="Y-62m6HGpzIpzdN9JkdX" name="ページ-1">
+        <mxGraphModel dx="1355" dy="1797" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="odU84XjSAo_aRN0Eo1Vg-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+                    <mxGeometry height="550" width="800" x="-240" y="-210" as="geometry"/>
+                </mxCell>
+                <mxCell id="odU84XjSAo_aRN0Eo1Vg-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="465" width="400" x="-40" y="-167.5" as="geometry"/>
+                </mxCell>
+                <mxCell id="odU84XjSAo_aRN0Eo1Vg-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="40" width="330" x="-5" y="-20" as="geometry"/>
+                </mxCell>
+                <mxCell id="odU84XjSAo_aRN0Eo1Vg-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="40" width="330" x="-5" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="odU84XjSAo_aRN0Eo1Vg-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="40" width="330" x="-5" y="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="odU84XjSAo_aRN0Eo1Vg-7" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=24;fontStyle=1" value="ログイン" vertex="1">
+                    <mxGeometry height="50" width="140" x="-10" y="-140" as="geometry"/>
+                </mxCell>
+                <mxCell id="odU84XjSAo_aRN0Eo1Vg-8" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="大学のメールアドレスとパスワードを入力してください。" vertex="1">
+                    <mxGeometry height="30" width="360" x="-10" y="-100" as="geometry"/>
+                </mxCell>
+                <mxCell id="odU84XjSAo_aRN0Eo1Vg-9" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="メールアドレス" vertex="1">
+                    <mxGeometry height="30" width="100" x="-10" y="-50" as="geometry"/>
+                </mxCell>
+                <mxCell id="odU84XjSAo_aRN0Eo1Vg-10" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="パスワード" vertex="1">
+                    <mxGeometry height="30" width="80" x="-10" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="odU84XjSAo_aRN0Eo1Vg-11" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=19;fontStyle=1" value="ログイン" vertex="1">
+                    <mxGeometry height="30" width="120" x="100" y="195" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
