@@ -1,0 +1,34 @@
+<mxfile host="65bd71144e">
+    <diagram id="7cKlhI3SAuGRbtSjv3CA" name="ページ-1">
+        <mxGraphModel dx="547" dy="470" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="15sX4bbJKU8l0h9Wej_X-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="投稿文" vertex="1">
+                    <mxGeometry height="410" width="280" x="280" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="15sX4bbJKU8l0h9Wej_X-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="30" width="120" x="310" y="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="15sX4bbJKU8l0h9Wej_X-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="カテゴリ" vertex="1">
+                    <mxGeometry height="30" width="60" x="290" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="15sX4bbJKU8l0h9Wej_X-4" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="タイトル" vertex="1">
+                    <mxGeometry height="30" width="60" x="290" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="15sX4bbJKU8l0h9Wej_X-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="30" width="120" x="310" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="15sX4bbJKU8l0h9Wej_X-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+                    <mxGeometry height="160" width="220" x="300" y="215" as="geometry"/>
+                </mxCell>
+                <mxCell id="15sX4bbJKU8l0h9Wej_X-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="投稿" vertex="1">
+                    <mxGeometry height="30" width="230" x="310" y="410" as="geometry"/>
+                </mxCell>
+                <mxCell id="15sX4bbJKU8l0h9Wej_X-12" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="質問" vertex="1">
+                    <mxGeometry height="30" width="60" x="290" y="180" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
