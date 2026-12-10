@@ -204,3 +204,28 @@ nav a.active {
 .login-register a:hover {
   text-decoration: underline;
 }
+
+/* アカウント登録画面の選択欄 */
+
+.login-field select {
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #172638;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.login-field select:focus {
+  outline: none;
+  border-color: #125285;
+  box-shadow: 0 0 0 3px rgba(18, 82, 133, 0.1);
+}
+
+.login-field select:invalid {
+  color: #94a3b8;
+}
