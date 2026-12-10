@@ -4,17 +4,737 @@
   background: #f4f7fa;
 }
 
-body { margin: 0; }
-a { color: #125285; }
-a:focus-visible { outline: 2px solid #155594; outline-offset: 4px; }
-.container { width: min(100% - 2rem, 60rem); margin-inline: auto; }
-main.container { padding-block: 2rem; }
-.site-header { background: #fff; border-bottom: 1px solid #dce4ed; }
-.header-content, .page-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-.header-content { padding-block: 1rem; }
-.brand { font-size: 1.25rem; font-weight: 750; text-decoration: none; }
-nav { display: flex; flex-wrap: wrap; gap: 1rem; }
-nav a.active { font-weight: 700; }
-.panel { background: #fff; border: 1px solid #dce4ed; border-radius: .75rem; padding: 1.25rem; }
-.panel h2 { margin-top: 0; }
-.action { color: #fff; background: #125285; border-radius: .5rem; padding: .6rem .9rem; text-decoration: none; }
+body {
+  margin: 0;
+}
+
+a {
+  color: #125285;
+}
+
+a:focus-visible {
+  outline: 2px solid #155594;
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(100% - 2rem, 60rem);
+  margin-inline: auto;
+}
+
+main.container {
+  padding-block: 2rem;
+}
+
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid #dce4ed;
+}
+
+.header-content,
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.header-content {
+  padding-block: 1rem;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+nav a.active {
+  font-weight: 700;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #dce4ed;
+  border-radius: .75rem;
+  padding: 1.25rem;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.action {
+  color: #fff;
+  background: #125285;
+  border-radius: .5rem;
+  padding: .6rem .9rem;
+  text-decoration: none;
+}
+
+/* =========================
+   ログインページ
+========================= */
+
+.login-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  padding: 30px 15px;
+  box-sizing: border-box;
+}
+
+/* サービス名 */
+.login-logo {
+  color: #125285;
+  font-size: 36px;
+  font-weight: bold;
+  margin: 0 0 25px;
+  letter-spacing: 1px;
+}
+
+/* ログインフォームの外枠 */
+.login-box {
+  width: 420px;
+  max-width: 100%;
+  padding: 35px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border: 1px solid #dce4ed;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* ログイン見出し */
+.login-box h2 {
+  font-size: 26px;
+  color: #172638;
+  margin: 0 0 10px;
+}
+
+/* 説明文 */
+.login-description {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.7;
+  margin: 0 0 30px;
+}
+
+/* 入力欄全体 */
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+/* 入力欄の見出し */
+.login-field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #172638;
+}
+
+/* 入力欄 */
+.login-field input {
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* 入力欄を選択したとき */
+.login-field input:focus {
+  outline: none;
+  border-color: #125285;
+  box-shadow: 0 0 0 3px rgba(18, 82, 133, 0.1);
+}
+
+/* 入力欄の説明文字 */
+.login-field input::placeholder {
+  color: #94a3b8;
+}
+
+/* ログインボタン */
+.login-button {
+  width: 100%;
+  height: 46px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #125285;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* ボタンにカーソルを合わせたとき */
+.login-button:hover {
+  background-color: #0d406b;
+}
+
+/* アカウント登録リンク */
+.login-register {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.login-register a {
+  color: #125285;
+  text-decoration: none;
+}
+
+.login-register a:hover {
+  text-decoration: underline;
+}
+
+/* アカウント登録画面の選択欄 */
+
+.login-field select {
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #172638;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.login-field select:focus {
+  outline: none;
+  border-color: #125285;
+  box-shadow: 0 0 0 3px rgba(18, 82, 133, 0.1);
+}
+
+.login-field select:invalid {
+  color: #94a3b8;
+}
+
+/* =========================
+   マイページ
+========================= */
+
+.mypage {
+  max-width: 1000px;
+  margin: 35px auto;
+  padding: 0 15px;
+}
+
+/* 見出し */
+.mypage-title {
+  font-size: 30px;
+  color: #172638;
+  border-left: 5px solid #125285;
+  padding-left: 15px;
+  margin-bottom: 12px;
+}
+
+.mypage-description {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+/* ユーザー情報の外枠 */
+.mypage-profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  background-color: #ffffff;
+  border: 1px solid #dce4ed;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 30px;
+}
+
+/* ユーザー情報 */
+.mypage-user {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.mypage-user h2 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.mypage-user p {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+}
+
+/* プロフィールアイコン */
+.mypage-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-color: #e2eaf2;
+  color: #7895af;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mypage-avatar svg {
+  width: 42px;
+  height: 42px;
+}
+
+/* 質問数・回答数 */
+.mypage-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 90px;
+}
+
+.mypage-count span {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.mypage-count strong {
+  font-size: 26px;
+  color: #125285;
+}
+
+/* アカウント設定ボタン */
+.mypage-settings {
+  padding: 12px 18px;
+  border: 1px solid #125285;
+  border-radius: 8px;
+  color: #125285;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.mypage-settings:hover {
+  background-color: #edf3f9;
+}
+
+/* タブ */
+.mypage-tabs {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.mypage-tabs button {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #e2eaf2;
+  color: #172638;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 選択中のタブ */
+.mypage-tabs button.active {
+  background-color: #125285;
+  color: #ffffff;
+}
+
+/* 投稿一覧 */
+.mypage-list {
+  background-color: #ffffff;
+  border: 1px solid #dce4ed;
+  border-radius: 12px;
+  padding: 0 20px;
+}
+
+/* 投稿1件分 */
+.mypage-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 5px;
+  border-bottom: 1px solid #dce4ed;
+}
+
+.mypage-item:last-child {
+  border-bottom: none;
+}
+
+.mypage-item-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mypage-item h3 {
+  font-size: 17px;
+  color: #172638;
+  margin: 0 0 10px;
+}
+
+.mypage-item p {
+  font-size: 14px;
+  color: #475569;
+}
+
+/* 投稿日時・回答数 */
+.mypage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* 詳細を見るボタン */
+.mypage-detail {
+  border: none;
+  background: none;
+  color: #125285;
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.mypage-detail:disabled {
+  cursor: default;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 600px) {
+  .mypage-profile {
+    justify-content: center;
+  }
+
+  .mypage-user {
+    width: 100%;
+  }
+
+  .mypage-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mypage-detail {
+    align-self: flex-end;
+  }
+}
+
+/* =========================
+   アカウント設定画面
+========================= */
+
+.settings-page {
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 0 15px;
+}
+
+/* 見出し */
+.settings-title {
+  font-size: 30px;
+  color: #172638;
+  border-left: 5px solid #125285;
+  padding-left: 15px;
+  margin-bottom: 12px;
+}
+
+.settings-description {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 28px;
+}
+
+/* 左右のレイアウト */
+.settings-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: start;
+  gap: 25px;
+}
+
+/* 左側のメニュー */
+.settings-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background-color: #ffffff;
+  border: 1px solid #dce4ed;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.settings-menu button {
+  width: 100%;
+  padding: 17px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #172638;
+  text-align: left;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.settings-menu button:hover {
+  background-color: #edf3f9;
+}
+
+/* 選択中のメニュー */
+.settings-menu button.active {
+  background-color: #125285;
+  color: #ffffff;
+}
+
+/* 右側の設定画面 */
+.settings-panel {
+  min-width: 0;
+  min-height: 350px;
+  padding: 30px;
+  background-color: #ffffff;
+  border: 1px solid #dce4ed;
+  border-radius: 12px;
+}
+
+.settings-panel h2 {
+  font-size: 24px;
+  color: #172638;
+  margin: 0 0 10px;
+}
+
+.settings-panel-description {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 30px;
+}
+
+/* 入力項目 */
+.settings-field {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.settings-field label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #172638;
+}
+
+.settings-field input,
+.settings-field select {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #172638;
+  font-size: 15px;
+}
+
+.settings-field input:focus,
+.settings-field select:focus {
+  outline: none;
+  border-color: #125285;
+}
+
+.settings-field input[readonly] {
+  background-color: #f4f7fa;
+  color: #64748b;
+}
+
+/* ボタンの配置 */
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+/* 保存ボタン */
+.settings-save {
+  padding: 13px 25px;
+  border: none;
+  border-radius: 8px;
+  background-color: #125285;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.settings-save:hover {
+  background-color: #0d406b;
+}
+
+/* キャンセルボタン */
+.settings-cancel {
+  padding: 12px 25px;
+  border: 1px solid #125285;
+  border-radius: 8px;
+  color: #125285;
+  background-color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.settings-cancel:hover {
+  background-color: #edf3f9;
+}
+
+/* 通知設定 */
+.settings-notification {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid #dce4ed;
+}
+
+.settings-notification h3 {
+  font-size: 16px;
+  color: #172638;
+  margin: 0 0 8px;
+}
+
+.settings-notification p {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+}
+
+/* ON・OFFスイッチ */
+.settings-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 50px;
+  height: 28px;
+  border: none;
+  border-radius: 20px;
+  background-color: #cbd5e1;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.settings-switch span {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  transition: transform 0.2s;
+}
+
+.settings-switch.on {
+  background-color: #125285;
+}
+
+.settings-switch.on span {
+  transform: translateX(22px);
+}
+
+/* アカウント削除の注意事項 */
+.settings-warning {
+  padding: 20px;
+  background-color: #fff5f5;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #b91c1c;
+}
+
+.settings-warning h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.settings-warning p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* アカウント削除ボタン */
+.settings-delete {
+  padding: 13px 25px;
+  border: none;
+  border-radius: 8px;
+  background-color: #dc2626;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.settings-delete:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* マイページへ戻る */
+.settings-back {
+  display: inline-block;
+  margin-top: 25px;
+  color: #125285;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.settings-back:hover {
+  text-decoration: underline;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 700px) {
+
+  .settings-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-field {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .settings-panel {
+    padding: 20px;
+  }
+
+  .settings-actions {
+    justify-content: center;
+  }
+}
