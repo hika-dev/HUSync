@@ -6,10 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.dependencies import DEV_USER_EMAIL, DEV_USER_ID
-from app.models import (
-    Answer, Category, Department, Notification, Question, QuestionTargetDepartment,
-    QuestionTargetGrade, User,
-)
+from app.models import Answer, Category, Department, Notification, Question, User
 from .seed_initial import CATEGORY_NAMES
 
 # These fixtures cannot be authenticated by password. Real registration stores a hash.
@@ -58,16 +55,16 @@ def seed_test(db: Session):
         (-3, DEV_USER_ID, 2, "インターンはいつから？", "就職活動の準備を始めたいです。", 40),
     )
     for question_id, user_id, category, title, body, age_days in questions:
+        target_department_id = departments[DEVELOPMENT_DEPARTMENTS[0]] if question_id == -1 else None
+        includes_lower_grades = question_id == -2
         add_if_missing(db, Question, id=question_id, user_id=user_id,
                        category_id=categories[CATEGORY_NAMES[category]], title=title,
-                       body=body, created_at=now - timedelta(days=age_days))
+                       body=body, target_department_id=target_department_id,
+                       target_grade_1=includes_lower_grades, target_grade_2=includes_lower_grades,
+                       target_grade_3=True, target_grade_4=True,
+                       created_at=now - timedelta(days=age_days))
         if db.get(Question, question_id).user_id != user_id:
             raise RuntimeError(f"Fixture question ID {question_id} conflicts with existing data.")
-
-    add_if_missing(db, QuestionTargetDepartment, question_id=-1, department_id=departments[DEVELOPMENT_DEPARTMENTS[0]])
-    for question_id in (-1, -3):
-        for grade in (3, 4):
-            add_if_missing(db, QuestionTargetGrade, question_id=question_id, grade=grade)
 
     for answer_id, question_id, author, body in (
         (-1, -1, -2, "シラバスの課題量も確認するとよいです。"),

@@ -10,7 +10,7 @@ if not exist "backend\.venv\Scripts\python.exe" (
     python -m venv "backend\.venv" || goto :failed
 )
 "backend\.venv\Scripts\python.exe" -m pip install -r "backend\requirements.txt" || goto :failed
-call npm.cmd --prefix "%CD%\frontend" install || goto :failed
+call npm.cmd --prefix "%CD%\frontend" ci || goto :failed
 if not exist "backend\.env" (
     copy "backend\.env.example" "backend\.env" >nul || goto :failed
 )

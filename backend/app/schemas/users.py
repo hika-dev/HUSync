@@ -8,3 +8,9 @@ class SessionUser(BaseModel):
     email: str
     department_id: int
     grade: int
+
+class DepartmentRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
