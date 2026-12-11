@@ -13,10 +13,10 @@ React・JavaScript・CSS・Vite・React Router・Fetch API と、Python・FastAP
 
 ## 初回セットアップ
 
-1. GitHub のリポジトリ画面の **Code → HTTPS** からチームの URL をコピーし、下の `URL` を差し替えます。チーム用 URL はリポジトリ確定後に追記してください。
+1. チームの GitHub リポジトリを取得し、依存ライブラリをセットアップします。
 
    ```powershell
-   git clone URL HUSync
+   git clone https://github.com/hika-dev/HUSync.git
    cd HUSync
    .\setup.bat
    ```
@@ -55,12 +55,12 @@ React・JavaScript・CSS・Vite・React Router・Fetch API と、Python・FastAP
 ```powershell
 python -m venv backend\.venv
 .\backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
-npm.cmd --prefix frontend install
+npm.cmd --prefix frontend ci
 if (!(Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
 if (!(Test-Path frontend/.env)) { Copy-Item frontend/.env.example frontend/.env }
 ```
 
-初回の npm install で生成される `frontend/package-lock.json` はチームで Git に登録します。以降、既存のロックに合わせて手動でインストールする場合は `npm.cmd ci` を `frontend` で実行できます。
+`setup.bat` と手動手順は Git に登録済みの `frontend/package-lock.json` に従って `npm ci` でインストールします。依存関係を追加・更新する担当者は `npm install` を使い、変更した `package.json` と `package-lock.json` を一緒にレビューに出します。
 
 API 側の端末で実行します。
 
@@ -77,12 +77,38 @@ cd frontend
 npm.cmd run dev
 ```
 
+## ダブルクリックで起動できない場合
+
+コマンドプロンプト（cmd.exe）を開き、実際のフォルダに置き換えて実行します。コマンド終了後も端末が残るので、エラーの先頭から確認できます。
+
+```bat
+cd /d "C:\path\to\HUSync"
+start.bat
+```
+
+別端末が開かない場合は、新しく開いたコマンドプロンプト2つで、同じプロジェクトルートに移動してから片方ずつ実行します。
+
+```bat
+start.bat backend
+start.bat frontend
+```
+
+API 用の端末で `start.bat backend`、React 用の端末で `start.bat frontend` を実行します。両方が個別に起動する場合は、新しい端末を開く処理を切り分けられます。個別起動も失敗する場合は上の手動手順で該当サーバーのコマンドを直接実行します。チームに共有する場合は、失敗したコマンドとエラーを伝え、接続URLやパスワードは伏せます。
+
+## 旧DBを使っている場合
+
+`init-db.bat` は既存テーブルのカラムを変更しません。旧構造の `questions` を検出すると、不足カラムを表示して初期化を中断します。
+
+- 開発用シードだけで再現できる場合は、別名の空DBを作り、`backend/.env` の接続先を切り替えてから `init-db.bat` を実行します。旧DBは手元に残ります。
+- 残したいデータがある場合は、バックアップから復元したコピーでチームがレビューした変更SQLを試します。旧関連テーブルに複数学科を指定した質問があれば、移す学科をチームで確認します。学科の関連行が0件なら `NULL`、学年の関連行が0件なら4列とも `TRUE`、指定があれば対応する列だけ `TRUE` に変換します。新しい制約と既存データを照合してから旧関連テーブルの扱いを決めます。
+
 ## よくある問題
 
 | 症状 | 確認すること |
 |---|---|
 | コマンドが見つからない | インストール後に端末を開き直し、PATH と上記のバージョンを確認 |
 | PowerShell で npm.ps1 を実行できない | `npm.cmd` を使用 |
+| `start.bat` が一瞬で閉じる | 上記の cmd.exe で実行し、`Missing:` の表示や各サーバー端末のエラーを確認 |
 | DB 初期化に失敗 | PostgreSQL サービス、5432、DB 名、ログイン権限、URL エンコード、DB 所有者を確認 |
 | SQLSTATE 42501 | 開発ロールが DB または使用するスキーマでテーブル作成できるか確認 |
 | API が 401 | ローカル設定で仮認証を明示的に有効化し、テストデータを投入して API を再起動 |
@@ -95,4 +121,4 @@ npm.cmd run dev
 - [既存の要件定義・優先度](docs/requirements.md)
 - [既存の画面一覧・遷移](docs/screen.md) と [ワイヤーフレーム](docs/screen/)
 - [DB設計案](docs/database.md)・[API設計案](docs/api.md)
-- [チーム開発ガイド](docs/development.md)・[React学習ガイド](docs/react-guide.md)
+- [チーム開発ガイド](docs/development.md)・[Git開発ガイド](docs/git-guide.md)・[React学習ガイド](docs/react-guide.md)
