@@ -1,6 +1,31 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
 export default function RegisterPage() {
+
+  const [departments, setDepartments] = useState([]);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("http://127.0.0.1:8000/api/departments")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("学科情報の取得に失敗しました");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setDepartments(data);
+      })
+      .catch(() => {
+        setError("学科情報の取得に失敗しました");
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
+
   return (
     <div className="login-page">
 
@@ -39,10 +64,32 @@ export default function RegisterPage() {
 
           <div className="login-field">
             <label htmlFor="department">学科</label>
-            <select id="department" defaultValue="" required>
-              <option value="" disabled>学科を選択</option>
-              <option value="information">情報工学科</option>
+
+            <select
+              id="department"
+              defaultValue=""
+              disabled={loading || !!error || departments.length === 0}
+              required
+            >
+              <option value="" disabled>
+                {loading ? "読み込み中..." : "学科を選択"}
+              </option>
+
+              {departments.map((department) => (
+                <option
+                  key={department.id}
+                  value={department.id}
+                >
+                  {department.name}
+                </option>
+              ))}
+
             </select>
+
+            {error && <p role="alert" style={{ color: "red" }}>{error}</p>}
+            {!loading && !error && departments.length === 0 && (
+              <p>登録されている学科がありません。</p>
+            )}
           </div>
 
           <div className="login-field">
