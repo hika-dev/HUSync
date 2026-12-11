@@ -1,6 +1,6 @@
 # HUSync
 
-北海道科学大学の学生向け匿名Q&Aサービスの開発用リポジトリです。現在は9画面のルーティング、共通ヘッダー、認証状態の取得と、DBからカテゴリ一覧を表示するサンプルを用意しています。
+北海道科学大学の学生向け匿名Q&Aサービスの開発用リポジトリです。現在は9画面のルーティング、共通ヘッダー、認証状態の取得、カテゴリ一覧API、仮データで操作できるホーム画面を用意しています。
 
 React・JavaScript・CSS・Vite・React Router・Fetch API と、Python・FastAPI・SQLAlchemy・Pydantic・PostgreSQL を使います。
 
@@ -45,7 +45,7 @@ React・JavaScript・CSS・Vite・React Router・Fetch API と、Python・FastAP
 
 1. Swagger UI の [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) で `GET /api/users/me` を展開し、**Try it out → Execute**。HTTP 200 と開発用メールを確認します。
 2. 同様に `GET /api/categories` を実行し、`id` と `name` を持つ配列を確認します。
-3. [http://127.0.0.1:5173/](http://127.0.0.1:5173/) を開き、同じカテゴリが表示されることを確認します。`/login` と `/register` ではヘッダーなし、残りの画面ではヘッダーありです。
+3. [http://127.0.0.1:5173/](http://127.0.0.1:5173/) を開き、仮の質問一覧を確認します。「履修」で検索し、絞り込みとページ切り替えも試せます。質問一覧とフィルターの選択肢は `frontend/src/mocks/homeQuestions.js` の仮データです。`/login` と `/register` ではヘッダーなし、残りの画面ではヘッダーありです。
 4. `init-db.bat` を再実行して、Swagger UI のカテゴリに重複がないことを確認します。仮認証無効時の 401 を確認する場合は、フラグを false にして API を再起動します。
 
 ## bat を使わない手順

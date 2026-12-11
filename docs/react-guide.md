@@ -1,6 +1,6 @@
 # HUSync の React 入門
 
-まず [HomePage.jsx](../frontend/src/pages/HomePage.jsx) を開き、カテゴリ取得をたどります。ブラウザに表示する部品をコンポーネントと呼びます。React は現在の状態をもとに JSX を評価し、状態が変わった箇所を画面に反映します。
+まず [HomePage.jsx](../frontend/src/pages/HomePage.jsx) を開き、仮の質問一覧を `map` で表示する部分をたどります。ブラウザに表示する部品をコンポーネントと呼びます。React は現在の状態をもとに JSX を評価し、状態が変わった箇所を画面に反映します。
 
 ## JSX、コンポーネント、props
 
@@ -59,7 +59,7 @@ export default function QuestionBodyForm({ onSubmitQuestion }) {
 
 ## useEffect と読み込み
 
-ホームでは `useEffect` 内で `getCategories({ signal })` を呼びます。依存配列が `[]` のため、画面が表示されたときの読み込みに使えます。例えば質問IDが変わるたびに取り直す詳細画面では `[id]` を指定します。Effect が返す関数で `AbortController` を中断し、ページを離れた後に古い結果が状態を上書きするのを防ぎます。開発時の StrictMode ではセットアップと後片付けが追加実行される場合があります。
+ホームの仮質問一覧は、入力された条件からその場で結果を計算します。実際にAPIから読み込む処理の例は [AuthContext.jsx](../frontend/src/contexts/AuthContext.jsx) です。そこで使う `useEffect` は、画面が使う認証状態を取得します。例えば質問IDが変わるたびに取り直す詳細画面では `[id]` を指定します。Effect が返す関数で `AbortController` を中断し、ページを離れた後に古い結果が状態を上書きするのを防ぎます。開発時の StrictMode ではセットアップと後片付けが追加実行される場合があります。
 
 `loading` が true の間は「読み込み中」、失敗時はエラー、成功時は一覧または空の案内を表示します。送信のようなユーザー操作はイベントハンドラに書きます。Hooks はコンポーネントの先頭で呼びます。
 
@@ -70,7 +70,7 @@ export default function QuestionBodyForm({ onSubmitQuestion }) {
 1. `fetch` に URL とオプションを渡します。JSON を送る場合は `JSON.stringify` でオブジェクトを文字列にして `Content-Type: application/json` を付けます。
 2. `await response.json()` で受け取った JSON を JavaScript の配列・オブジェクトなどに変換します。204 は本文がないため先に処理します。
 3. 404 などの HTTP ステータスでも `fetch` はレスポンスを返すため、`response.ok` を確認し、失敗を `ApiError` にします。
-4. 例えば `api/questions.js` の `getCategories` は対象のURLを知っています。画面の `loadCategories` はいつ取得し、どの状態や表示に反映するかを決めます。
+4. 例えば `api/questions.js` の `getCategories` は対象のURLを知っています。画面側で、いつ取得し、どの状態や表示に反映するかを決めます。
 
 ## ページ遷移と CSS
 
@@ -78,4 +78,4 @@ export default function QuestionBodyForm({ onSubmitQuestion }) {
 
 [app.css](../frontend/src/styles/app.css) は `main.jsx` から読み込みます。JSX の `className="panel"` と CSS の `.panel` が対応します。特定画面のスタイルが増えたら `styles/` に画面別CSSを置き、そのページから読み込み、画面のクラス名で範囲を絞ります。
 
-最初の練習では、ホームのカテゴリ一覧を見ながら、質問タイトルの仮データを `map` で表示し、空の場合の表示も加えてみてください。
+最初の練習では、ホームの質問カードがどこで `map` から呼ばれ、0件の場合にどの表示へ切り替わるかをたどってみてください。
