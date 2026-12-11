@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, Text, func
+from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, String, Text, func, true
 from sqlalchemy.orm import Mapped, mapped_column
 
 from ..database import Base
@@ -15,26 +15,22 @@ class Category(Base):
 
 class Question(Base):
     __tablename__ = "questions"
+    __table_args__ = (
+        CheckConstraint(
+            "target_grade_1 OR target_grade_2 OR target_grade_3 OR target_grade_4",
+            name="ck_questions_at_least_one_target_grade",
+        ),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     category_id: Mapped[int] = mapped_column(ForeignKey("categories.id"), index=True)
     title: Mapped[str] = mapped_column(Text)
     body: Mapped[str] = mapped_column(Text)
+    target_department_id: Mapped[int | None] = mapped_column(ForeignKey("departments.id"))
+    target_grade_1: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=true())
+    target_grade_2: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=true())
+    target_grade_3: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=true())
+    target_grade_4: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=true())
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
-
-
-class QuestionTargetDepartment(Base):
-    __tablename__ = "question_target_departments"
-
-    question_id: Mapped[int] = mapped_column(ForeignKey("questions.id", ondelete="CASCADE"), primary_key=True)
-    department_id: Mapped[int] = mapped_column(ForeignKey("departments.id"), primary_key=True)
-
-
-class QuestionTargetGrade(Base):
-    __tablename__ = "question_target_grades"
-    __table_args__ = (CheckConstraint("grade BETWEEN 1 AND 4", name="ck_question_target_grades_grade"),)
-
-    question_id: Mapped[int] = mapped_column(ForeignKey("questions.id", ondelete="CASCADE"), primary_key=True)
-    grade: Mapped[int] = mapped_column(primary_key=True)

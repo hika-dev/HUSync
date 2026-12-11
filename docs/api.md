@@ -31,8 +31,9 @@
 
 - **SessionUser** は `{"email":"local-dev-1@example.invalid","department_id":1,"grade":3}`。本人にのみ返します。
 - **Master** は `{"id":1,"name":"授業・履修"}`。学科の一覧も同じ形です。
-- **QuestionWrite** は `{"title":"履修の相談","body":"おすすめはありますか？","category_id":1,"target_department_ids":[],"target_grades":[3,4]}`。空配列は全対象。PATCH で省略した項目は維持し、空配列を送った場合は指定を解除する案です。
-- **QuestionSummary** は `id, title, body_preview, category (Master), target_departments (Master[]), target_grades (int[]), created_at, answer_count, is_mine`。**QuestionDetail** は `body_preview` を `body` に置き換え、`updated_at` を追加。
+- **QuestionWrite** は `{"title":"履修の相談","body":"おすすめはありますか？","category_id":1,"target_department_id":null,"target_grades":[3,4]}`。学科は有効なIDまたは `null`（全学科）。学年は1〜4の重複しない整数を1つ以上含む配列とし、空配列、範囲外の値、`null` は `422`。APIで各学年を `questions.target_grade_1`〜`target_grade_4` に変換します。
+- **POST** で対象学科・学年を省略すると、その軸は全対象になります。**PATCH** で省略した項目は維持します。対象学科を全学科に戻すときは `target_department_id: null`、対象学年を全学年に戻すときは `target_grades: [1,2,3,4]` を送ります。
+- **QuestionSummary** は `id, title, body_preview, category (Master), target_department (Master または null), target_grades (int[]), created_at, answer_count, is_mine`。`target_grades` は昇順で返します。**QuestionDetail** は `body_preview` を `body` に置き換え、`updated_at` を追加。
 - **Answer** は `id, question_id, body, created_at, updated_at, is_mine`。回答の書き込みは `{"body":"シラバスが参考になります。"}`。
 - **Notification** は `id, question_id, question_title, created_at, read_at`。日時は ISO 8601。編集前の `updated_at` と未読の `read_at` は `null`。
 - **Page** は `{"items":[],"page":1,"page_size":20,"total":0}`。**NotificationPage** は同じ構造に、絞り込み前の本人の `unread_count` を追加します。
@@ -42,8 +43,8 @@
 | パラメータ | 型と扱い |
 |---|---|
 | q | 文字列。タイトル・本文の部分一致案 |
-| category_id, department_id | 整数。軸ごとに1つ。質問の対象学科が空なら全学科に一致 |
-| grade | 整数 1〜4。質問の対象学年が空なら全学年に一致 |
+| category_id, department_id | 整数。軸ごとに1つ。学科指定時は `target_department_id` が指定IDまたは `NULL` の質問に一致 |
+| grade | 整数 1〜4。指定学年に対応する `target_grade_N` が `TRUE` の質問に一致 |
 | created_from, created_before | タイムゾーン付き ISO 8601。開始を含み終了を除く。画面の期間選択から日付範囲に変換 |
 | sort | 質問一覧で `newest` を既定。その他の選択肢は確認後 |
 | page, page_size | 既定 1, 20。件数上限100の案。同時刻には id で順序を安定化 |
