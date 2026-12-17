@@ -1,5 +1,20 @@
-import { request } from "./client";
+import {
+  request
+} from "./client";
 
 export function getMe(options) {
   return request("/users/me", options);
+}
+
+export function login(data) {
+  return request("/auth/login", {
+    method: "POST",
+    body: data,
+  });
+}
+
+export function logout() {
+  return request("/auth/logout", {
+    method: "POST",
+  });
 }

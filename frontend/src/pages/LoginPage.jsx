@@ -1,20 +1,21 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
+import { login } from "../api/users";
+import { ApiError } from "../api/client";
 
 export default function LoginPage() {
 
   const navigate = useNavigate();
+  const { refreshUser } = useAuth();
 
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  // ログイン処理
   async function handleSubmit(e) {
     e.preventDefault();
 
-    if (submitting) {
-      return;
-    }
+    if (submitting) return;
 
     setError("");
     setSubmitting(true);
@@ -27,35 +28,27 @@ export default function LoginPage() {
     };
 
     try {
-      const response = await fetch(
-        "http://127.0.0.1:8000/api/auth/login",
-        {
-          method: "POST",
-          credentials: "include",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(data)
+      await login(data);
+
+      // ログイン状態を更新
+      await refreshUser();
+
+      navigate("/", { replace: true });
+
+    } catch (err) {
+      if (err instanceof ApiError) {
+        if (err.status === 401) {
+          setError(
+            "メールアドレスまたはパスワードが違います"
+          );
+        } else if (err.status === 422) {
+          setError("入力内容を確認してください");
+        } else {
+          setError("ログインに失敗しました");
         }
-      );
-
-      if (response.status === 200) {
-        navigate("/", { replace: true });
-        return;
-      }
-
-      if (response.status === 401) {
-        setError(
-          "メールアドレスまたはパスワードが違います"
-        );
-      } else if (response.status === 422) {
-        setError("入力内容を確認してください");
       } else {
-        setError("ログインに失敗しました");
+        setError("サーバーとの通信に失敗しました");
       }
-
-    } catch {
-      setError("サーバーとの通信に失敗しました");
     } finally {
       setSubmitting(false);
     }
