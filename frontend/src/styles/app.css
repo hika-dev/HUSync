@@ -229,3 +229,217 @@ nav a.active {
 .login-field select:invalid {
   color: #94a3b8;
 }
+
+/* =========================
+   マイページ
+========================= */
+
+.mypage {
+  max-width: 1000px;
+  margin: 35px auto;
+  padding: 0 15px;
+}
+
+/* 見出し */
+.mypage-title {
+  font-size: 30px;
+  color: #172638;
+  border-left: 5px solid #125285;
+  padding-left: 15px;
+  margin-bottom: 12px;
+}
+
+.mypage-description {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+/* ユーザー情報の外枠 */
+.mypage-profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  background-color: #ffffff;
+  border: 1px solid #dce4ed;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 30px;
+}
+
+/* ユーザー情報 */
+.mypage-user {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.mypage-user h2 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.mypage-user p {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+}
+
+/* プロフィールアイコン */
+.mypage-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-color: #e2eaf2;
+  color: #7895af;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mypage-avatar svg {
+  width: 42px;
+  height: 42px;
+}
+
+/* 質問数・回答数 */
+.mypage-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 90px;
+}
+
+.mypage-count span {
+  font-size: 14px;
+  color: #64748b;
+}
+
+.mypage-count strong {
+  font-size: 26px;
+  color: #125285;
+}
+
+/* アカウント設定ボタン */
+.mypage-settings {
+  padding: 12px 18px;
+  border: 1px solid #125285;
+  border-radius: 8px;
+  color: #125285;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.mypage-settings:hover {
+  background-color: #edf3f9;
+}
+
+/* タブ */
+.mypage-tabs {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.mypage-tabs button {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #e2eaf2;
+  color: #172638;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 選択中のタブ */
+.mypage-tabs button.active {
+  background-color: #125285;
+  color: #ffffff;
+}
+
+/* 投稿一覧 */
+.mypage-list {
+  background-color: #ffffff;
+  border: 1px solid #dce4ed;
+  border-radius: 12px;
+  padding: 0 20px;
+}
+
+/* 投稿1件分 */
+.mypage-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 5px;
+  border-bottom: 1px solid #dce4ed;
+}
+
+.mypage-item:last-child {
+  border-bottom: none;
+}
+
+.mypage-item-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mypage-item h3 {
+  font-size: 17px;
+  color: #172638;
+  margin: 0 0 10px;
+}
+
+.mypage-item p {
+  font-size: 14px;
+  color: #475569;
+}
+
+/* 投稿日時・回答数 */
+.mypage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* 詳細を見るボタン */
+.mypage-detail {
+  border: none;
+  background: none;
+  color: #125285;
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.mypage-detail:disabled {
+  cursor: default;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 600px) {
+  .mypage-profile {
+    justify-content: center;
+  }
+
+  .mypage-user {
+    width: 100%;
+  }
+
+  .mypage-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mypage-detail {
+    align-self: flex-end;
+  }
+}

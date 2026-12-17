@@ -18,3 +18,7 @@ export function logout() {
     method: "POST",
   });
 }
+
+export function getDepartments(options) {
+  return request("/departments", options);
+}
