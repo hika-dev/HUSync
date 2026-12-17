@@ -21,3 +21,8 @@ class UserRegister(BaseModel):
     password: SecretStr = Field(min_length=8, max_length=128)
     department_id: int = Field(gt=0)
     grade: int = Field(ge=1, le=4)
+
+
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: SecretStr = Field(min_length=1, max_length=128)
