@@ -29,3 +29,10 @@ export function updateMe(data) {
     body: data,
   });
 }
+
+export function register(data) {
+  return request("/auth/register", {
+    method: "POST",
+    body: data,
+  });
+}

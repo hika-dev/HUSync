@@ -1,3 +1,5 @@
+import { getDepartments, register } from "../api/users";
+import { ApiError } from "../api/client";
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -14,13 +16,7 @@ export default function RegisterPage() {
 
   // 学科一覧を取得
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/departments")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error();
-        }
-        return response.json();
-      })
+    getDepartments()
       .then((data) => setDepartments(data))
       .catch(() => {
         setDepartmentError("学科情報の取得に失敗しました");
@@ -54,34 +50,24 @@ export default function RegisterPage() {
     };
 
     try {
-      const response = await fetch(
-        "http://127.0.0.1:8000/api/auth/register",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(data)
+      await register(data);
+
+      navigate("/login", { replace: true });
+
+    } catch (err) {
+      if (err instanceof ApiError) {
+        if (err.status === 409) {
+          setError("このメールアドレスは既に登録されています");
+        } else if (err.status === 422) {
+          setError("入力内容を確認してください");
+        } else if (err.status === 400) {
+          setError("選択した学科を確認してください");
+        } else {
+          setError("アカウント登録に失敗しました");
         }
-      );
-
-      if (response.status === 201) {
-        navigate("/login", { replace: true });
-        return;
-      }
-
-      if (response.status === 409) {
-        setError("このメールアドレスは既に登録されています");
-      } else if (response.status === 422) {
-        setError("入力内容を確認してください");
-      } else if (response.status === 400) {
-        setError("選択した学科を確認してください");
       } else {
-        setError("アカウント登録に失敗しました");
+        setError("サーバーとの通信に失敗しました");
       }
-
-    } catch {
-      setError("サーバーとの通信に失敗しました");
     } finally {
       setSubmitting(false);
     }

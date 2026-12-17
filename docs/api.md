@@ -6,12 +6,12 @@
 
 | 状態 | メソッド・パス | 担当 | 権限 | 入力 → 成功レスポンス | フロント関数 |
 |---|---|---|---|---|---|
-| 案 | POST /auth/register | 曽我 | 未ログイン可 | email, password, department_id, grade → 201 SessionUser | users.register |
-| 案 | POST /auth/login | 曽我 | 未ログイン可 | email, password → 200 SessionUser | users.login |
-| 案 | POST /auth/logout | 曽我 | 本人 | なし → 204 | users.logout |
+| 実装 | POST /auth/register | 曽我 | 未ログイン可 | email, password, department_id, grade → 201 SessionUser | users.register |
+| 実装 | POST /auth/login | 曽我 | 未ログイン可 | email, password → 200 SessionUser | users.login |
+| 実装 | POST /auth/logout | 曽我 | 本人 | なし → 204 | users.logout |
 | 実装 | GET /users/me | 曽我 | 本人 | なし → 200 SessionUser | users.getMe |
-| 案 | PATCH /users/me | 曽我 | 本人 | 変更項目はレビュー後に確定 → 200 SessionUser | users.updateMe |
-| 案 | GET /departments | 曽我 | 未ログイン可 | なし → 200 Master[] | users.getDepartments |
+| 実装 | PATCH /users/me | 曽我 | 本人 | department_id, grade の変更項目 → 200 SessionUser | users.updateMe |
+| 実装 | GET /departments | 曽我 | 未ログイン可 | なし → 200 Master[] | users.getDepartments |
 | 実装 | GET /categories | 高野 | ログイン | なし → 200 Master[] | questions.getCategories |
 | 案 | GET /questions | 高野 | ログイン | 絞り込みクエリ → 200 Page<QuestionSummary> | questions.getQuestions |
 | 案 | GET /questions/{id} | 高野 | ログイン | id → 200 QuestionDetail | questions.getQuestion |
@@ -37,6 +37,9 @@
 - **Answer** は `id, question_id, body, created_at, updated_at, is_mine`。回答の書き込みは `{"body":"シラバスが参考になります。"}`。
 - **Notification** は `id, question_id, question_title, created_at, read_at`。日時は ISO 8601。編集前の `updated_at` と未読の `read_at` は `null`。
 - **Page** は `{"items":[],"page":1,"page_size":20,"total":0}`。**NotificationPage** は同じ構造に、絞り込み前の本人の `unread_count` を追加します。
+- **UserRegister** は `email, password, department_id, grade`。パスワードは8〜128文字、学年は1〜4とする。
+- **UserLogin** は `email, password`。
+- **UserProfileUpdate** は `department_id, grade` の変更項目を指定する。省略した項目は維持する。空のリクエストや null は422とする。
 
 ## 絞り込み・ページング案
 
@@ -56,6 +59,7 @@
 
 | 状態 | 主なケース |
 |---|---|
+| 400 | 指定された学科が存在しない |
 | 401 | 仮認証が無効、ユーザー1が未投入、本認証のセッションがない、ログイン失敗 |
 | 403 | ログイン済みの他者による投稿の編集・削除 |
 | 404 | 質問や回答が存在しない、通知が存在しないか本人宛てではない |
@@ -65,3 +69,14 @@
 FastAPI の標準形式は `{"detail":"..."}`、入力形式エラーは `detail` に検証エラーの配列が入ります。今後パスワード等を受け取る API を追加するときは、検証エラーの入力値やログへの出力を避けます。投稿、回答、通知の取得にはメールや投稿者・受信者のユーザーIDを含めません。所有権はサーバーで確認し、`is_mine` はUIの表示判断に使います。
 
 本認証のセッション方式と CSRF 対策、アカウント変更項目、回答条件、表示順・文字数上限はチームで確認してください。F22 通報は追加機能候補です。
+
+## セッション認証
+
+- ログイン成功時にランダムなセッショントークンを発行する。
+- トークンのハッシュ値と有効期限を sessions テーブルに保存する。
+- Cookie名は husync_session とする。
+- セッションの有効期限は暫定で24時間とする。
+- CookieにはHttpOnlyとSameSite=Laxを設定し、本番環境ではSecureも設定する。
+- 状態を変更する認証済みリクエストやログイン・ログアウト時には、Originを検証する。
+- ログアウト時にはセッションを削除し、Cookieを無効化する。
+- 本番公開前に本人確認、ログイン試行制限、検証エラーからの機密情報除去などを確認する。
