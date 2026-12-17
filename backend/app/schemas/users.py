@@ -1,16 +1,23 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, EmailStr, SecretStr
 
 
 class SessionUser(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-    # Only returned by the endpoint for the current user.
     email: str
     department_id: int
     grade: int
+
 
 class DepartmentRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
     name: str
+
+
+class UserRegister(BaseModel):
+    email: EmailStr
+    password: SecretStr = Field(min_length=8, max_length=128)
+    department_id: int = Field(gt=0)
+    grade: int = Field(ge=1, le=4)

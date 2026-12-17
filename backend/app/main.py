@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .config import get_settings
-from .routers import interactions, questions, users
+from .routers import interactions, questions, users, auth
 
 
 def create_app(*, local_launcher: bool = False) -> FastAPI:
@@ -22,6 +22,6 @@ def create_app(*, local_launcher: bool = False) -> FastAPI:
     )
     if settings.dev_auth:
         app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1"])
-    for router in (users.router, questions.router, interactions.router):
+    for router in (users.router, questions.router, interactions.router, auth.router):
         app.include_router(router, prefix="/api")
     return app
