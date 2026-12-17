@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict, Field, EmailStr, SecretStr
+﻿from pydantic import BaseModel, ConfigDict, Field, EmailStr, SecretStr
 
 
 class SessionUser(BaseModel):
@@ -26,3 +26,10 @@ class UserRegister(BaseModel):
 class UserLogin(BaseModel):
     email: EmailStr
     password: SecretStr = Field(min_length=1, max_length=128)
+
+
+class UserProfileUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    department_id: int | None = Field(default=None, gt=0)
+    grade: int | None = Field(default=None, ge=1, le=4)

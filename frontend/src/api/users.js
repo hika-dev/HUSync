@@ -22,3 +22,10 @@ export function logout() {
 export function getDepartments(options) {
   return request("/departments", options);
 }
+
+export function updateMe(data) {
+  return request("/users/me", {
+    method: "PATCH",
+    body: data,
+  });
+}
