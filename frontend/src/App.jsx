@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, Outlet, Route, Routes } from "react-router-dom";
 import Header from "./components/Header";
 import HomePage from "./pages/HomePage";
@@ -11,10 +12,16 @@ import RegisterPage from "./pages/RegisterPage";
 import SettingsPage from "./pages/SettingsPage";
 
 function Layout({ withHeader = false }) {
+  const [notificationRevision, setNotificationRevision] = useState(0);
+
+  function refreshHeaderCount() {
+    setNotificationRevision((revision) => revision + 1);
+  }
+
   return (
     <>
-      {withHeader && <Header />}
-      <main className="container"><Outlet /></main>
+      {withHeader && <Header notificationRevision={notificationRevision} />}
+      <main className="container"><Outlet context={refreshHeaderCount} /></main>
     </>
   );
 }

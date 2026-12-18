@@ -20,12 +20,14 @@
 | 案 | DELETE /questions/{id} | 高野 | 投稿者 | id → 204 | questions.deleteQuestion |
 | 案 | GET /users/me/questions | 高野 | 本人 | ページ指定 → 200 Page<QuestionSummary> | questions.getMyQuestions |
 | 案 | GET /questions/{id}/answers | 穴田 | ログイン | id, ページ指定 → 200 Page<Answer> | interactions.getAnswers |
-| 案 | POST /questions/{id}/answers | 穴田 | ログイン | body → 201 Answer | interactions.createAnswer |
+| 実装 | POST /questions/{id}/answers | 穴田 | ログイン | body → 201 Answer。質問者以外の回答時に通知を作成 | interactions.createAnswer |
 | 案 | PATCH /answers/{id} | 穴田 | 投稿者 | body → 200 Answer | interactions.updateAnswer |
 | 案 | DELETE /answers/{id} | 穴田 | 投稿者 | id → 204 | interactions.deleteAnswer |
 | 案 | GET /users/me/answers | 穴田 | 本人 | ページ指定 → 200 Page<Answer> | interactions.getMyAnswers |
-| 案 | GET /notifications | 穴田 | 受信者 | unread_only, ページ指定 → 200 NotificationPage | interactions.getNotifications |
-| 案 | PATCH /notifications/{id} | 穴田 | 受信者 | is_read (boolean) → 200 Notification | interactions.updateNotification |
+| 実装 | GET /notifications | 穴田 | 受信者 | unread_only, ページ指定 → 200 NotificationPage | interactions.getNotifications |
+| 実装 | GET /notifications/unread-count | 穴田 | 受信者 | なし → 200 `{"unread_count":2}` | interactions.getUnreadCount |
+| 実装 | PATCH /notifications/read-all | 穴田 | 受信者 | なし → 200 `{"unread_count":0}` | interactions.readAllNotifications |
+| 実装 | PATCH /notifications/{id} | 穴田 | 受信者 | is_read (boolean) → 200 Notification | interactions.updateNotification |
 
 ## JSON の型と例
 
@@ -50,7 +52,7 @@
 | page, page_size | 既定 1, 20。件数上限100の案。同時刻には id で順序を安定化 |
 | unread_only | boolean、既定 false。通知一覧で使用 |
 
-複数の絞り込み条件は AND で結合する案です。通知を開くときに既読にする案では、P08 が PATCH を呼んでから P04 へ移動します。P09 は保存後に同じ画面へ留まり、保存結果を表示します。
+複数の絞り込み条件は AND で結合する案です。通知は新着順で返し、同じ日時の場合はIDの降順で並べます。P08 で未読通知を開くときは PATCH の成功後に P04 へ移動します。一括既読は操作時点で自分宛ての未読通知を対象にします。P09 は保存後に同じ画面へ留まり、保存結果を表示します。
 
 ## エラーとアクセス権
 
