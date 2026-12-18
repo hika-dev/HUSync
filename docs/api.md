@@ -15,7 +15,7 @@
 | 実装 | GET /categories | 高野 | ログイン | なし → 200 Master[] | questions.getCategories |
 | 案 | GET /questions | 高野 | ログイン | 絞り込みクエリ → 200 Page<QuestionSummary> | questions.getQuestions |
 | 案 | GET /questions/{id} | 高野 | ログイン | id → 200 QuestionDetail | questions.getQuestion |
-| 案 | POST /questions | 高野 | ログイン | QuestionWrite → 201 QuestionDetail | questions.createQuestion |
+| 実装 | POST /questions | 高野 | ログイン | QuestionWrite → 201 QuestionDetail。存在しないカテゴリ・学科は 422 | questions.createQuestion |
 | 案 | PATCH /questions/{id} | 高野 | 投稿者 | QuestionWrite の変更項目 → 200 QuestionDetail | questions.updateQuestion |
 | 案 | DELETE /questions/{id} | 高野 | 投稿者 | id → 204 | questions.deleteQuestion |
 | 案 | GET /users/me/questions | 高野 | 本人 | ページ指定 → 200 Page<QuestionSummary> | questions.getMyQuestions |
