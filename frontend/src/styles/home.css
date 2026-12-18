@@ -1,0 +1,95 @@
+.home {
+  --home-border: #d7e0e8;
+  --home-muted: #4c6072;
+}
+
+.home-search,
+.home-search form,
+.home-toolbar,
+.home-list-controls,
+.home-pagination,
+.home-card-meta,
+.home-card-footer,
+.home-filters-heading,
+.home-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.home-search form { flex: 1; min-width: 0; }
+.home-search input { flex: 1; min-width: 0; }
+.home-search .action { white-space: nowrap; }
+
+.home button,
+.home input,
+.home select {
+  box-sizing: border-box;
+  border: 1px solid var(--home-border);
+  border-radius: .5rem;
+  padding: .58rem .75rem;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+}
+
+.home button { cursor: pointer; }
+.home button.action { border-color: #125285; background: #125285; color: #fff; }
+.home button:disabled { cursor: default; opacity: .5; }
+.home :is(button, input, select):focus-visible { outline: 2px solid #155594; outline-offset: 2px; }
+
+.home-toolbar { justify-content: space-between; flex-wrap: wrap; margin-block: 1.75rem 1rem; }
+.home-toolbar h1 { margin: 0; font-size: 1.5rem; }
+.home-list-controls, .home-pagination { flex-wrap: wrap; }
+.home-pagination { gap: .3rem; }
+.home-pagination button { padding: .35rem .65rem; }
+.home-pagination [aria-current="page"] { border-color: #125285; background: #e9f3fa; color: #125285; font-weight: 700; }
+
+.home-filters {
+  max-width: 32rem;
+  margin: 0 0 1rem auto;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid var(--home-border);
+  border-radius: .75rem;
+}
+
+.home-filters-heading { justify-content: space-between; }
+.home-filters-heading h3 { margin: 0; font-size: 1.05rem; }
+.home-filters-heading button { padding: .25rem .65rem; }
+.home-filter-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-block: .75rem; }
+.home-filter-fields label { display: grid; gap: .3rem; }
+.home-filter-actions { flex-wrap: wrap; }
+
+.home-questions { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.home-card { position: relative; padding: 1rem 1.2rem; background: #fff; border: 1px solid var(--home-border); border-radius: .75rem; }
+.home-card-meta, .home-card-footer { justify-content: space-between; flex-wrap: wrap; color: var(--home-muted); font-size: .9rem; }
+.home-category { padding: .2rem .55rem; border-radius: .35rem; background: #e9f3fa; color: #125285; font-weight: 650; }
+.home-card h3 { margin: .55rem 0 .2rem; font-size: 1.1rem; }
+.home-card h3 a { color: inherit; text-decoration: none; }
+/* 見出しのリンクをカード全体へ広げる。キーボードでは見出しがリンクになる。 */
+.home-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: .75rem; }
+.home-card:hover h3 a { color: #125285; text-decoration: underline; }
+.home-card p { margin: 0 0 .85rem; color: var(--home-muted); }
+.home-empty { padding: 1rem; background: #fff; border: 1px solid var(--home-border); border-radius: .75rem; }
+
+.home-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 36rem) {
+  .home-search { align-items: stretch; flex-direction: column; }
+  .home-search > .action { align-self: end; }
+  .home-toolbar { margin-top: 1rem; }
+  .home-list-controls { justify-content: space-between; width: 100%; }
+  .home-card { padding-inline: .85rem; }
+}
+
+@media (max-width: 23rem) {
+  .home-filter-fields { grid-template-columns: 1fr; }
+}
