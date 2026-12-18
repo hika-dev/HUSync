@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="アカウント登録" name="アカウント登録">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="" style="rounded=0;arcSize=0;whiteSpace=wrap;html=1;fillColor=#f4f7fa;strokeColor=none;fontColor=#172638;fontSize=15;fontFamily=Arial;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1280" height="900" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="HUSync" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=36;fontColor=#125285;fontFamily=Arial;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="430" y="70" width="420" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#dce4ed;fontColor=#172638;fontSize=15;fontFamily=Arial;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="430" y="145" width="420" height="610" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="アカウント登録" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontColor=#172638;fontFamily=Arial;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="465" y="175" width="350" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="必要な情報を入力してください。" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=13;fontColor=#64748b;fontFamily=Arial;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="465" y="220" width="350" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="メールアドレス" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#172638;fontFamily=Arial;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="465" y="275" width="350" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="メールアドレスを入力" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#64748b;fontSize=14;fontFamily=Arial;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="465" y="305" width="350" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="パスワード" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#172638;fontFamily=Arial;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="465" y="368" width="350" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="パスワードを入力" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#64748b;fontSize=14;fontFamily=Arial;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="465" y="398" width="350" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="学科" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#172638;fontFamily=Arial;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="465" y="461" width="350" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="学科を選択" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#64748b;fontSize=14;fontFamily=Arial;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="465" y="491" width="350" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="▾" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontColor=#64748b;fontFamily=Arial;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="783" y="491" width="22" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="学年" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontColor=#172638;fontFamily=Arial;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="465" y="554" width="350" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="学年を選択" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#cbd5e1;fontColor=#64748b;fontSize=14;fontFamily=Arial;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="465" y="584" width="350" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="▾" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontColor=#64748b;fontFamily=Arial;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="783" y="584" width="22" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="登録する" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#125285;strokeColor=none;fontColor=#ffffff;fontSize=16;fontFamily=Arial;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="465" y="655" width="350" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="ログイン画面へ戻る" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontColor=#125285;fontFamily=Arial;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="465" y="710" width="350" height="32" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
