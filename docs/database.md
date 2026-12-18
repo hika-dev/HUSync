@@ -9,6 +9,7 @@
 | テーブル名 | 概要 | 担当者 |
 |---|---|---|
 | `users` | ユーザー情報 | 曽我 |
+| `sessions` | ログインセッション情報 | 曽我 |
 | `departments` | 学科マスタ | 曽我 |
 | `questions` | 質問情報 | 高野 |
 | `categories` | カテゴリ情報 | 高野 |
@@ -32,6 +33,21 @@ NOT NULL の「○」は必須、「—」は NULL 可です。
 | `password_hash` | VARCHAR(255) | ○ | — | — | パスワードハッシュ |
 | `department_id` | INTEGER | ○ | FK → `departments.id` | — | 所属学科 |
 | `grade` | INTEGER | ○ | CHECK 1〜4 | — | 所属学年 |
+
+### `sessions` — ログインセッション情報
+
+| カラム | データ型 | NOT NULL | キー・制約 | 既定値・採番 | 説明 |
+|---|---|---|---|---|---|
+| `id` | INTEGER | ○ | PK | 自動採番 | セッションID |
+| `user_id` | INTEGER | ○ | FK → `users.id` | — | ログインしたユーザー |
+| `token_hash` | VARCHAR(64) | ○ | UNIQUE | — | セッショントークンのSHA-256ハッシュ |
+| `expires_at` | TIMESTAMPTZ | ○ | — | — | セッションの有効期限 |
+
+- `user_id` にインデックスを設定する。
+- セッションの有効期限は暫定でログインから24時間とする。
+- セッショントークンそのものはDBに保存しない。
+- ログアウト時に対象のセッションを削除する。
+- ユーザー削除時には該当するセッションをCASCADEで削除する。
 
 ### `departments` — 学科マスタ
 
@@ -148,6 +164,7 @@ CHECK (
 erDiagram
     departments ||--o{ users : belongs_to
     departments o|--o{ questions : targets
+    users ||--o{ sessions : authenticates
     users ||--o{ questions : authors
     categories ||--o{ questions : classifies
     questions ||--o{ answers : receives
@@ -163,11 +180,16 @@ erDiagram
 - 質問の対象学科・学年は質問情報とともに保存・更新します。
 - 回答と通知は同一トランザクションで書き込みます。通知の受信者は質問の所有者から決定します。
 - 所有者の判定はログインユーザーとDB上の投稿者IDで行います。公開用スキーマでは投稿者IDやメールを返しません。
+- ユーザー削除時は、そのユーザーのセッションをCASCADEで削除する。
+- パスワードはArgon2によるハッシュ化を行い、password_hashに保存する。
+- 学科・学年の変更はログイン中の本人のみ許可する。
 
 ## 6. 初期データと開発用データ
 
-- 共通初期マスタ候補は「授業・履修」「大学生活」「就職活動」。`scripts/seed_initial.py` はカテゴリ名の一意制約に基づき追加します。
-- 実在の学科マスタはチームで一覧を確認してから追加します。
+- 共通初期カテゴリは「授業・履修」「大学生活」「就職活動」とする。
+- scripts/seed_initial.py はカテゴリおよび学科の一意制約に基づき初期データを登録し、重複登録を防止する。
+- 学科マスタには2026年度の在学生を考慮した北海道科学大学の14学科を登録する。正式な一覧はチームでレビューする。
+- 学科IDはデータベースで自動採番し、APIを通じて取得する。
 - `scripts/seed_test.py` は例示用の学科3件、学年が異なるユーザー3人、質問・回答・通知各3件を投入します。
 - ID 1 と負のユーザー・投稿・通知IDはフィクスチャ用とします。
 - ユーザー1には自分と他人の質問・回答、既読と未読の通知があり、質問にはカテゴリ・対象学科・対象学年・日付の違いを持たせます。
