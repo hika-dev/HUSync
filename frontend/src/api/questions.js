@@ -15,3 +15,7 @@ export function createQuestion(data) {
 export function updateQuestion(id, data) {
   return request(`/questions/${id}`, { method: "PATCH", body: data });
 }
+
+export function deleteQuestion(id) {
+  return request(`/questions/${id}`, { method: "DELETE" });
+}

@@ -44,6 +44,31 @@ class QuestionCreate(BaseModel):
         return sorted(grades)
 
 
+class QuestionUpdate(BaseModel):
+    # 省略した項目は維持する。null を送れるのは target_department_id（全学科に戻す）だけ。
+    model_config = ConfigDict(extra="forbid")
+
+    title: NonEmptyText | None = None
+    body: NonEmptyText | None = None
+    category_id: StrictInt | None = Field(default=None, gt=0)
+    target_department_id: StrictInt | None = Field(default=None, gt=0)
+    target_grades: list[Annotated[StrictInt, Field(ge=1, le=4)]] | None = Field(default=None, min_length=1)
+
+    @field_validator("title", "body", "category_id", "target_grades", mode="before")
+    @classmethod
+    def reject_null(cls, value):
+        if value is None:
+            raise ValueError("null は指定できません。")
+        return value
+
+    @field_validator("target_grades")
+    @classmethod
+    def grades_must_be_unique(cls, grades: list[int]) -> list[int]:
+        if len(set(grades)) != len(grades):
+            raise ValueError("対象学年が重複しています。")
+        return sorted(grades)
+
+
 class QuestionDetail(BaseModel):
     id: int
     title: str

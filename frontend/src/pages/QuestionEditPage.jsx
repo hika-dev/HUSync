@@ -1,3 +1,7 @@
+import { useParams } from "react-router-dom";
+import QuestionFormPage from "../components/QuestionFormPage";
+
 export default function QuestionEditPage() {
-  return <h1>質問編集</h1>;
+  const { id } = useParams();
+  return <QuestionFormPage questionId={id} />;
 }
