@@ -1,10 +1,14 @@
-from fastapi import APIRouter, Depends, HTTPException, Response
-from sqlalchemy import func, select
+from typing import Annotated, Literal
+
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from pydantic import AwareDatetime
+from sqlalchemy import func, or_, select
 
 from ..dependencies import CurrentUser, DbSession, get_current_user
 from ..models import Answer, Category, Department, Question, User
 from ..schemas.questions import (
-    ALL_GRADES, CategoryRead, MasterRead, QuestionCreate, QuestionDetail, QuestionUpdate,
+    ALL_GRADES, CategoryRead, MasterRead, QuestionCreate, QuestionDetail, QuestionPage, QuestionSummary,
+    QuestionUpdate,
 )
 
 router = APIRouter(tags=["questions"])
@@ -64,6 +68,97 @@ def get_own_question(db: DbSession, question_id: int, user: User) -> Question:
     if question.user_id != user.id:
         raise HTTPException(status_code=403, detail="自分の質問だけを変更できます。")
     return question
+
+
+PREVIEW_LENGTH = 100
+PageNumber = Annotated[int, Query(ge=1)]
+PageSize = Annotated[int, Query(ge=1, le=100)]
+
+
+def make_preview(body: str) -> str:
+    text = " ".join(body.split())  # 一覧では改行をまとめて1行にする。
+    return text if len(text) <= PREVIEW_LENGTH else text[:PREVIEW_LENGTH] + "…"
+
+
+def list_questions_page(db: DbSession, user: User, conditions: list, sort: str, page: int, page_size: int) -> QuestionPage:
+    total = db.scalar(select(func.count()).select_from(Question).where(*conditions))
+
+    answer_counts = (
+        select(Answer.question_id, func.count().label("count")).group_by(Answer.question_id).subquery()
+    )
+    created_order = Question.created_at.desc() if sort == "newest" else Question.created_at.asc()
+    id_order = Question.id.desc() if sort == "newest" else Question.id.asc()  # 同時刻の順序を安定させる。
+    rows = db.execute(
+        select(Question, Category, Department, func.coalesce(answer_counts.c.count, 0))
+        .join(Category, Category.id == Question.category_id)
+        .outerjoin(Department, Department.id == Question.target_department_id)
+        .outerjoin(answer_counts, answer_counts.c.question_id == Question.id)
+        .where(*conditions)
+        .order_by(created_order, id_order)
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+    ).all()
+
+    items = [
+        QuestionSummary(
+            id=question.id,
+            title=question.title,
+            body_preview=make_preview(question.body),
+            category=MasterRead.model_validate(category),
+            target_department=MasterRead.model_validate(department) if department else None,
+            target_grades=target_grades_of(question),
+            created_at=question.created_at,
+            answer_count=answer_count,
+            is_mine=question.user_id == user.id,
+        )
+        for question, category, department, answer_count in rows
+    ]
+    return QuestionPage(items=items, page=page, page_size=page_size, total=total)
+
+
+def escape_like(text: str) -> str:
+    return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
+@router.get("/questions", response_model=QuestionPage)
+def list_questions(
+    db: DbSession,
+    user: CurrentUser,
+    q: Annotated[str | None, Query(max_length=200)] = None,
+    category_id: Annotated[int | None, Query(gt=0)] = None,
+    department_id: Annotated[int | None, Query(gt=0)] = None,
+    grade: Annotated[int | None, Query(ge=1, le=4)] = None,
+    created_from: AwareDatetime | None = None,
+    created_before: AwareDatetime | None = None,
+    sort: Literal["newest", "oldest"] = "newest",
+    page: PageNumber = 1,
+    page_size: PageSize = 20,
+):
+    if created_from and created_before and created_from >= created_before:
+        raise HTTPException(status_code=422, detail="期間の開始は終了より前にしてください。")
+
+    conditions = []
+    # キーワードは空白で区切り、すべての語がタイトルか本文に含まれる質問に一致させる。
+    for word in (q or "").split():
+        pattern = f"%{escape_like(word)}%"
+        conditions.append(or_(Question.title.ilike(pattern, escape="\\"), Question.body.ilike(pattern, escape="\\")))
+    if category_id is not None:
+        conditions.append(Question.category_id == category_id)
+    if department_id is not None:
+        # 全学科向け（NULL）の質問は、どの学科で絞り込んでも表示する。
+        conditions.append(or_(Question.target_department_id == department_id, Question.target_department_id.is_(None)))
+    if grade is not None:
+        conditions.append(getattr(Question, f"target_grade_{grade}").is_(True))
+    if created_from is not None:
+        conditions.append(Question.created_at >= created_from)
+    if created_before is not None:
+        conditions.append(Question.created_at < created_before)
+    return list_questions_page(db, user, conditions, sort, page, page_size)
+
+
+@router.get("/users/me/questions", response_model=QuestionPage)
+def list_my_questions(db: DbSession, user: CurrentUser, page: PageNumber = 1, page_size: PageSize = 20):
+    return list_questions_page(db, user, [Question.user_id == user.id], "newest", page, page_size)
 
 
 @router.post("/questions", response_model=QuestionDetail, status_code=201)

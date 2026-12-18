@@ -13,12 +13,12 @@
 | 実装 | PATCH /users/me | 曽我 | 本人 | department_id, grade の変更項目 → 200 SessionUser | users.updateMe |
 | 実装 | GET /departments | 曽我 | 未ログイン可 | なし → 200 Master[] | users.getDepartments |
 | 実装 | GET /categories | 高野 | ログイン | なし → 200 Master[] | questions.getCategories |
-| 案 | GET /questions | 高野 | ログイン | 絞り込みクエリ → 200 Page<QuestionSummary> | questions.getQuestions |
+| 実装 | GET /questions | 高野 | ログイン | 絞り込みクエリ → 200 Page<QuestionSummary> | questions.getQuestions |
 | 実装 | GET /questions/{id} | 高野 | ログイン | id → 200 QuestionDetail。存在しなければ 404 | questions.getQuestion |
 | 実装 | POST /questions | 高野 | ログイン | QuestionWrite → 201 QuestionDetail。存在しないカテゴリ・学科は 422 | questions.createQuestion |
 | 実装 | PATCH /questions/{id} | 高野 | 投稿者 | QuestionWrite の変更項目 → 200 QuestionDetail。updated_at を記録。変更項目なしは 422 | questions.updateQuestion |
 | 実装 | DELETE /questions/{id} | 高野 | 投稿者 | id → 204。回答・通知も CASCADE で削除 | questions.deleteQuestion |
-| 案 | GET /users/me/questions | 高野 | 本人 | ページ指定 → 200 Page<QuestionSummary> | questions.getMyQuestions |
+| 実装 | GET /users/me/questions | 高野 | 本人 | ページ指定 → 200 Page<QuestionSummary>。新着順 | questions.getMyQuestions |
 | 案 | GET /questions/{id}/answers | 穴田 | ログイン | id, ページ指定 → 200 Page<Answer> | interactions.getAnswers |
 | 実装 | POST /questions/{id}/answers | 穴田 | ログイン | body → 201 Answer。質問者以外の回答時に通知を作成 | interactions.createAnswer |
 | 案 | PATCH /answers/{id} | 穴田 | 投稿者 | body → 200 Answer | interactions.updateAnswer |
@@ -47,12 +47,12 @@
 
 | パラメータ | 型と扱い |
 |---|---|
-| q | 文字列。タイトル・本文の部分一致案 |
+| q | 文字列（200文字以内）。空白区切りの各語がタイトルまたは本文に部分一致（大文字小文字を区別しない）。`body_preview` は本文の先頭100文字 |
 | category_id, department_id | 整数。軸ごとに1つ。学科指定時は `target_department_id` が指定IDまたは `NULL` の質問に一致 |
 | grade | 整数 1〜4。指定学年に対応する `target_grade_N` が `TRUE` の質問に一致 |
 | created_from, created_before | タイムゾーン付き ISO 8601。開始を含み終了を除く。画面の期間選択から日付範囲に変換 |
-| sort | 質問一覧で `newest` を既定。その他の選択肢は確認後 |
-| page, page_size | 既定 1, 20。件数上限100の案。同時刻には id で順序を安定化 |
+| sort | `newest`（既定）または `oldest`。それ以外は 422 |
+| page, page_size | 既定 1, 20。page_size は1〜100。同時刻には id で順序を安定化 |
 | unread_only | boolean、既定 false。通知一覧で使用 |
 
 複数の絞り込み条件は AND で結合する案です。通知は新着順で返し、同じ日時の場合はIDの降順で並べます。P08 で未読通知を開くときは PATCH の成功後に P04 へ移動します。一括既読は操作時点で自分宛ての未読通知を対象にします。P09 は保存後に同じ画面へ留まり、保存結果を表示します。

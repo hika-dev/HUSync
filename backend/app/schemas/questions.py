@@ -69,6 +69,25 @@ class QuestionUpdate(BaseModel):
         return sorted(grades)
 
 
+class QuestionSummary(BaseModel):
+    id: int
+    title: str
+    body_preview: str
+    category: MasterRead
+    target_department: MasterRead | None
+    target_grades: list[int]
+    created_at: datetime
+    answer_count: int
+    is_mine: bool
+
+
+class QuestionPage(BaseModel):
+    items: list[QuestionSummary]
+    page: int
+    page_size: int
+    total: int
+
+
 class QuestionDetail(BaseModel):
     id: int
     title: str
