@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { getUnreadCount } from "../api/interactions";
-import { useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { logout } from "../api/users";
 import { ApiError } from "../api/client";
 
 export default function Header({ notificationRevision }) {
-  const { status, user } = useAuth();
+  const { status, user, refreshUser } = useAuth();
   const { key: locationKey } = useLocation();
   const [unread, setUnread] = useState(null);
+  const navigate = useNavigate();
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [error, setError] = useState("");
   const email = user?.email;
 
   useEffect(() => {
@@ -34,13 +35,6 @@ export default function Header({ notificationRevision }) {
   }, [status, email, locationKey, notificationRevision]);
 
   const unreadCount = status === "authenticated" && unread?.email === email ? unread?.count : 0;
-export default function Header() {
-
-  const { status, refreshUser } = useAuth();
-  const navigate = useNavigate();
-
-  const [loggingOut, setLoggingOut] = useState(false);
-  const [error, setError] = useState("");
 
   async function handleLogout() {
 
@@ -114,5 +108,4 @@ export default function Header() {
       </div>
     </header>
   );
-}
 }

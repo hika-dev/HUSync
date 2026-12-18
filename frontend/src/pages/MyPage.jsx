@@ -1,13 +1,3 @@
-<<<<<<< HEAD
-import { useState } from "react";
-import { Link } from "react-router-dom";
-
-export default function MyPage() {
-
-  // 表示するタブの管理
-  const [tab, setTab] = useState("questions");
-
-=======
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
@@ -58,7 +48,6 @@ export default function MyPage() {
       ? "読み込み中..."
       : department?.name ?? "学科不明";
 
->>>>>>> origin/feature/account-integration
   // 質問の仮データ
   const questions = [
     {
@@ -97,8 +86,6 @@ export default function MyPage() {
     }
   ];
 
-<<<<<<< HEAD
-=======
   // ログイン状態の確認中
   if (status === "loading") {
     return <p>読み込み中...</p>;
@@ -120,7 +107,6 @@ export default function MyPage() {
     );
   }
 
->>>>>>> origin/feature/account-integration
   return (
     <div className="mypage">
 
@@ -143,30 +129,18 @@ export default function MyPage() {
 
           <div>
             <h2>ユーザー情報</h2>
-<<<<<<< HEAD
-            <p>情報工学科　3年生</p>
-=======
             <p>{user.email}</p>
             <p>{departmentName}　{user.grade}年生</p>
->>>>>>> origin/feature/account-integration
           </div>
         </div>
 
         <div className="mypage-count">
-<<<<<<< HEAD
-          <span>質問数</span>
-=======
           <span>質問数（仮）</span>
->>>>>>> origin/feature/account-integration
           <strong>{questions.length}件</strong>
         </div>
 
         <div className="mypage-count">
-<<<<<<< HEAD
-          <span>回答数</span>
-=======
           <span>回答数（仮）</span>
->>>>>>> origin/feature/account-integration
           <strong>{answers.length}件</strong>
         </div>
 
@@ -180,10 +154,7 @@ export default function MyPage() {
       <div className="mypage-tabs">
 
         <button
-<<<<<<< HEAD
-=======
           type="button"
->>>>>>> origin/feature/account-integration
           className={tab === "questions" ? "active" : ""}
           onClick={() => setTab("questions")}
         >
@@ -191,10 +162,7 @@ export default function MyPage() {
         </button>
 
         <button
-<<<<<<< HEAD
-=======
           type="button"
->>>>>>> origin/feature/account-integration
           className={tab === "answers" ? "active" : ""}
           onClick={() => setTab("answers")}
         >
@@ -203,13 +171,10 @@ export default function MyPage() {
 
       </div>
 
-<<<<<<< HEAD
-=======
       <p className="mypage-description">
         ※質問・回答は動作確認用の仮データです。
       </p>
 
->>>>>>> origin/feature/account-integration
       {/* 投稿一覧 */}
       <div className="mypage-list">
 
